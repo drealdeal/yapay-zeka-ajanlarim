@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kartımı yap</title>
+<style>
+:root{--bg:#0D0D0D;--panel:#191919;--line:#333;--ink:#F3F3F3;--ink2:#B5B5B5;--coral:#D4856A}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink2);font:16px/1.5 "Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;padding:28px 18px 60px}
+main{max-width:1120px;margin:0 auto}
+h1{color:var(--ink);font-size:32px;letter-spacing:-.02em}
+.lead{margin:6px 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px;align-items:start}
+canvas{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.download{margin-top:16px;width:100%;background:var(--coral);color:#140c08;border:0;border-radius:10px;padding:14px;font-family:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.download:hover{filter:brightness(1.08)}
+.note{margin-top:10px;font-size:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.box h2{color:var(--ink);font-size:16px;margin-bottom:8px}
+label{display:block;font-size:14px;margin:10px 0 4px}
+input[type=text],input[type=email],textarea{width:100%;background:#0f0f0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:15px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--coral);outline-offset:1px}
+.msg{font-size:14px;margin-top:6px;min-height:21px}
+.msg.ok{color:#7fd29a}.msg.err{color:#ef9a8a}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{background:#0f0f0f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:inherit;font-size:14px;cursor:pointer}
+.opts button[aria-pressed=true]{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+.swatch{width:34px;height:34px;padding:0!important;border-radius:50%!important}
+.photo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.photo button{background:transparent;color:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-family:inherit;font-size:14px;cursor:pointer}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kartımı yap</h1>
+<p class="lead">Ajanının verdiği kart bilgisini yapıştır, kartın hazır. Hiçbir şey internete gitmez, her şey bu bilgisayarda kalır.</p>
+<div class="grid">
+  <section>
+    <canvas id="kart" width="2100" height="1200" role="img" aria-label="Kartvizit önizlemesi"></canvas>
+    <button class="download" id="indir" type="button">Kartımı PNG olarak indir</button>
+    <p class="note" id="indir-not">Dosya İndirilenler klasörüne iner.</p>
+  </section>
+  <section>
+    <div class="box" id="yapistir-kutu">
+      <h2>1. Ajanının verdiği metni yapıştır</h2>
+      <textarea id="yapistir" placeholder="KART&#10;Ad: ...&#10;Unvan: ...&#10;Cumle: ..." aria-label="Ajanının verdiği kart metni"></textarea>
+      <p class="msg" id="yapistir-not" role="status"></p>
+    </div>
+    <div class="box">
+      <h2>2. İstersen elle düzelt</h2>
+      <label for="ad">Ad soyad</label><input type="text" id="ad" maxlength="60" autocomplete="off">
+      <label for="unvan">Unvan</label><input type="text" id="unvan" maxlength="70" autocomplete="off">
+      <label for="cumle">Tek cümlede ne yapıyorsun</label><input type="text" id="cumle" maxlength="120" autocomplete="off">
+      <label for="eposta">E-posta (yapay zekaya yazmana gerek yok, buraya yaz)</label><input type="text" id="eposta" maxlength="60" autocomplete="off">
+      <label for="telefon">Telefon (bu da yalnızca burada kalır)</label><input type="text" id="telefon" maxlength="30" autocomplete="off">
+      <label for="web">Web sitesi</label><input type="text" id="web" maxlength="60" autocomplete="off">
+      <label for="sosyal">Sosyal medya hesabı</label><input type="text" id="sosyal" maxlength="60" autocomplete="off">
+    </div>
+    <div class="box">
+      <h2>3. Görünüm</h2>
+      <div class="opts" id="tarzlar" role="group" aria-label="Kart tarzı"></div>
+      <label>Renk</label>
+      <div class="opts" id="renkler" role="group" aria-label="Kart rengi"></div>
+      <label for="ozel-renk">Kendi rengin (siten ya da logon varsa)</label><input type="color" id="ozel-renk" value="#E0785A">
+      <label for="foto">Fotoğraf (isteğe bağlı)</label>
+      <div class="photo"><input type="file" id="foto" accept="image/*"><button type="button" id="foto-sil" hidden>Fotoğrafı kaldır</button></div>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+/*KART-BASLA*/
+var KART = {"ad":"","unvan":"","cumle":"","eposta":"","telefon":"","web":"","sosyal":"","tarz":"gece","renk":"mercan"};
+/*KART-BITIS*/
+(function () {
+  'use strict';
+  var W = 2100, H = 1200;
+  var SANS = '"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif';
+  var SERIF = 'Georgia,"Times New Roman",serif';
+  var RENKLER = { mercan: '#E0785A', mavi: '#3D7DD8', yesil: '#2E9E78', altin: '#C89B3C', bordo: '#A23B4E' };
+  var TARZLAR = { gece: 'Gece', krem: 'Krem', cesur: 'Cesur' };
+  var ALANLAR = ['ad', 'unvan', 'cumle', 'eposta', 'telefon', 'web', 'sosyal'];
+  var ORNEK = { ad: 'Adın Soyadın', unvan: 'Unvanın', cumle: 'Kime hangi sonucu sağladığın tek cümlede burada yazacak' };
+  var canvas = document.getElementById('kart'), ctx = canvas.getContext('2d');
+  var foto = null, durum = {};
+  ALANLAR.concat(['tarz', 'renk']).forEach(function (k) { durum[k] = KART[k] || ''; });
+  if (!TARZLAR[durum.tarz]) durum.tarz = 'gece';
+  function hexMi(s) { return /^#[0-9a-f]{6}$/i.test(s); }
+  function vurguRengi() { return hexMi(durum.renk) ? durum.renk : RENKLER[durum.renk]; }
+  if (!vurguRengi()) durum.renk = 'mercan';
+
+  function trKucuk(s) { return String(s).toLocaleLowerCase('tr'); }
+  function anahtar(s) {
+    return trKucuk(s).replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z]/g, '');
+  }
+  var ETIKET = { ad: 'ad', adsoyad: 'ad', adsoyadi: 'ad', unvan: 'unvan', cumle: 'cumle', eposta: 'eposta', mail: 'eposta', telefon: 'telefon', tel: 'telefon', web: 'web', website: 'web', websitesi: 'web', sosyal: 'sosyal', sosyalmedya: 'sosyal', hesap: 'sosyal', instagram: 'sosyal', linkedin: 'sosyal', tiktok: 'sosyal', youtube: 'sosyal', twitter: 'sosyal', tarz: 'tarz', renk: 'renk' };
+
+  // Kullanıcı cevabın tamamını yapıştırabilir: KART bloğu varsa yalnız onu oku, aynı etiket ikinci kez gelirse ilki kalır.
+  function ayristir(metin) {
+    var satirlar = metin.split(/\r?\n/), son = {};
+    function oku(bas) {
+      var bulunan = {};
+      for (var n = bas + 1; n < satirlar.length; n++) {
+        if (bas >= 0 && /^\s*```/.test(satirlar[n])) { if (Object.keys(bulunan).length) break; continue; }
+        var temiz = satirlar[n].replace(/\*+|`/g, '').replace(/^[\s>\-]+/, '');
+        var i = temiz.indexOf(':');
+        if (i < 1) continue;
+        var alan = ETIKET[anahtar(temiz.slice(0, i))];
+        var deger = temiz.slice(i + 1).trim().replace(/\[([^\]]*)\]\([^)]*\)/, '$1').replace(/^\[.*\]$/, '');
+        if (alan && deger && !bulunan[alan]) bulunan[alan] = deger;
+      }
+      return bulunan;
+    }
+    for (var n = 0; n < satirlar.length; n++) {
+      if (satirlar[n].replace(/[*`_\s]/g, '') !== 'KART') continue;
+      son = oku(n);
+      if (son.ad) return son;
+    }
+    return oku(-1);
+  }
+
+  function sigdir(metin, genislik, boyut, enAz, yazi, kalin) {
+    while (boyut > enAz) {
+      ctx.font = kalin + ' ' + boyut + 'px ' + yazi;
+      if (ctx.measureText(metin).width <= genislik) break;
+      boyut -= 2;
+    }
+    ctx.font = kalin + ' ' + boyut + 'px ' + yazi;
+    return boyut;
+  }
+  function kir(metin, genislik) {
+    var satirlar = [], su = '';
+    metin.split(/\s+/).forEach(function (k) {
+      var yeni = su ? su + ' ' + k : k;
+      if (ctx.measureText(yeni).width > genislik && su) { satirlar.push(su); su = k; } else su = yeni;
+    });
+    if (su) satirlar.push(su);
+    return satirlar;
+  }
+  function yuvarlak(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function monogram(ad) {
+    var p = String(ad || '').trim().split(/\s+/).filter(Boolean);
+    if (!p.length) return '';
+    var ilk = p[0].charAt(0), son = p.length > 1 ? p[p.length - 1].charAt(0) : '';
+    return (ilk + son).toLocaleUpperCase('tr');
+  }
+  function aydinlik(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255;
+  }
+
+  function fotoCiz(x, y, b, r) {
+    ctx.save();
+    yuvarlak(x, y, b, b, r);
+    ctx.clip();
+    var o = Math.max(b / foto.width, b / foto.height), w = foto.width * o, h = foto.height * o;
+    // Yüz genelde üst yarıda: kırpmayı yukarıya yakın tut.
+    ctx.drawImage(foto, x + (b - w) / 2, y + (b - h) * 0.3, w, h);
+    ctx.restore();
+  }
+
+  // Metni kesmeden sığdırır: önce küçültür, satır sayısını aşarsa daha da küçültür; en küçük boyutta yine sığmazsa üç nokta koyar.
+  function yerlestir(metin, genislik, buyuk, kucuk, enCokSatir, yazi, kalin) {
+    if (!metin) return { boyut: buyuk, satirlar: [] };
+    for (var b = buyuk; b >= kucuk; b -= 2) {
+      ctx.font = kalin + ' ' + b + 'px ' + yazi;
+      var satirlar = kir(metin, genislik);
+      if (satirlar.length <= enCokSatir && satirlar.every(function (x) { return ctx.measureText(x).width <= genislik; })) return { boyut: b, satirlar: satirlar };
+    }
+    ctx.font = kalin + ' ' + kucuk + 'px ' + yazi;
+    var hepsi = kir(metin, genislik), son = hepsi.slice(0, enCokSatir);
+    son = son.map(function (x) { while (ctx.measureText(x).width > genislik) x = x.slice(0, -1); return x; });
+    if (hepsi.length > enCokSatir) {
+      var u = son[son.length - 1];
+      while (ctx.measureText(u + '...').width > genislik) u = u.slice(0, -1);
+      son[son.length - 1] = u + '...';
+    }
+    return { boyut: kucuk, satirlar: son };
+  }
+
+  function metinBlogu(s) {
+    var doluMu = !!(durum.ad || durum.unvan || durum.cumle);
+    var ad = durum.ad || (doluMu ? '' : ORNEK.ad), unvan = durum.unvan || (doluMu ? '' : ORNEK.unvan), cumle = durum.cumle || (doluMu ? '' : ORNEK.cumle);
+    var iletisim = [durum.eposta, durum.telefon, durum.web, durum.sosyal].filter(Boolean);
+    var x = s.x, g = s.genislik;
+
+    var A = yerlestir(ad, g, 150, 64, 2, s.adYazi, s.adKalin);
+    var U = yerlestir(unvan, g, 58, 36, 2, SANS, '500');
+    var C = yerlestir(cumle, g, 52, 36, 3, SANS, '400');
+    var adYuk = Math.round(A.boyut * 1.12), unvanYuk = Math.round(U.boyut * 1.25), cumleYuk = Math.round(C.boyut * 1.38);
+    var aralikU = U.satirlar.length ? 30 : 0, cizgi = C.satirlar.length ? 84 : 0;
+    var toplam = A.satirlar.length * adYuk + aralikU + U.satirlar.length * unvanYuk + cizgi + C.satirlar.length * cumleYuk;
+    var altSinir = iletisim.length ? H - 190 : H;
+    var y = Math.max(90, Math.round((altSinir - toplam) / 2));
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = s.yazi;
+    ctx.font = s.adKalin + ' ' + A.boyut + 'px ' + s.adYazi;
+    A.satirlar.forEach(function (t) { y += adYuk; ctx.fillText(t, x, y - Math.round(A.boyut * 0.2)); });
+    y += aralikU;
+    ctx.fillStyle = s.vurgu;
+    ctx.font = '500 ' + U.boyut + 'px ' + SANS;
+    U.satirlar.forEach(function (t) { y += unvanYuk; ctx.fillText(t, x, y - Math.round(U.boyut * 0.22)); });
+    if (C.satirlar.length) {
+      y += 34;
+      ctx.fillStyle = s.vurgu;
+      ctx.fillRect(x, y, 96, 6);
+      y += 50;
+      ctx.fillStyle = s.ikincil;
+      ctx.font = '400 ' + C.boyut + 'px ' + SANS;
+      C.satirlar.forEach(function (t) { y += cumleYuk; ctx.fillText(t, x, y - Math.round(C.boyut * 0.3)); });
+    }
+    if (iletisim.length) {
+      ctx.fillStyle = s.ikincil;
+      var yazi = iletisim.join('   ·   ');
+      sigdir(yazi, W - x - 130, 42, 24, SANS, '400');
+      ctx.fillText(yazi, x, H - 90);
+    }
+  }
+
+  function ciz() {
+    var vurgu = vurguRengi(), m = monogram(durum.ad), kutu = 560, kx = W - kutu - 130, ky = (H - kutu) / 2 - 30;
+    ctx.clearRect(0, 0, W, H);
+    var s = { x: 150, genislik: kx - 150 - 90, adYazi: SANS, adKalin: '700', vurgu: vurgu };
+
+    if (durum.tarz === 'gece') {
+      ctx.fillStyle = '#121212'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,.055)';
+      for (var i = 30; i < W; i += 60) for (var j = 30; j < H; j += 60) { ctx.beginPath(); ctx.arc(i, j, 2.4, 0, 7); ctx.fill(); }
+      s.yazi = '#F6F6F6'; s.ikincil = '#B9B9B9';
+      s.vurgu = aydinlik(vurgu) < 0.42 ? '#' + vurgu.slice(1).replace(/../g, function (c) { return ('0' + Math.min(255, parseInt(c, 16) + 70).toString(16)).slice(-2); }) : vurgu;
+    } else if (durum.tarz === 'krem') {
+      ctx.fillStyle = '#F6F0E4'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = vurgu; ctx.fillRect(0, 0, 42, H);
+      s.yazi = '#1E1B16'; s.ikincil = '#5A5346'; s.adYazi = SERIF; s.adKalin = '400';
+      s.vurgu = aydinlik(vurgu) > 0.5 ? '#7A5C1E' : vurgu;
+    } else {
+      ctx.fillStyle = vurgu; ctx.fillRect(0, 0, W, H);
+      var acik = aydinlik(vurgu) > 0.6;
+      s.yazi = acik ? '#141414' : '#FFFFFF'; s.ikincil = acik ? 'rgba(20,20,20,.82)' : 'rgba(255,255,255,.9)'; s.vurgu = s.yazi; s.adKalin = '800';
+    }
+
+    if (foto) {
+      fotoCiz(kx, ky, kutu, durum.tarz === 'cesur' ? 280 : 36);
+    } else if (m) {
+      ctx.save();
+      yuvarlak(kx, ky, kutu, kutu, durum.tarz === 'cesur' ? 280 : 36);
+      if (durum.tarz === 'gece') { ctx.fillStyle = '#1D1D1D'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = s.vurgu; ctx.stroke(); ctx.fillStyle = s.vurgu; }
+      else if (durum.tarz === 'krem') { ctx.fillStyle = vurgu; ctx.fill(); ctx.fillStyle = aydinlik(vurgu) > 0.6 ? '#141414' : '#FFFFFF'; }
+      else { ctx.fillStyle = s.yazi === '#FFFFFF' ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.12)'; ctx.fill(); ctx.fillStyle = s.yazi; }
+      ctx.font = (durum.tarz === 'krem' ? '400 ' : '700 ') + '230px ' + (durum.tarz === 'krem' ? SERIF : SANS);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(m, kx + kutu / 2, ky + kutu / 2 + 12);
+      ctx.restore();
+      ctx.textAlign = 'left';
+    } else {
+      s.genislik = W - 300;
+    }
+    metinBlogu(s);
+  }
+
+  function dosyaAdi() {
+    var ad = anahtarAd(durum.ad);
+    return 'kartvizit' + (ad ? '-' + ad : '') + '.png';
+  }
+  function anahtarAd(s) {
+    return trKucuk(s || '').replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function alanlariDoldur() {
+    ALANLAR.forEach(function (k) { var el = document.getElementById(k); if (el.value !== durum[k]) el.value = durum[k]; });
+    secenekleriBoya();
+  }
+  function secenekleriBoya() {
+    document.querySelectorAll('#tarzlar button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === durum.tarz); });
+    document.querySelectorAll('#renkler button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === durum.renk); });
+    document.getElementById('ozel-renk').value = vurguRengi();
+  }
+
+  Object.keys(TARZLAR).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.v = k; b.textContent = TARZLAR[k];
+    b.addEventListener('click', function () { durum.tarz = k; secenekleriBoya(); ciz(); });
+    document.getElementById('tarzlar').appendChild(b);
+  });
+  Object.keys(RENKLER).forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.dataset.v = k; b.className = 'swatch'; b.style.background = RENKLER[k]; b.setAttribute('aria-label', k); b.title = k;
+    b.addEventListener('click', function () { durum.renk = k; secenekleriBoya(); ciz(); });
+    document.getElementById('renkler').appendChild(b);
+  });
+  document.getElementById('ozel-renk').addEventListener('input', function (e) { durum.renk = e.target.value; secenekleriBoya(); ciz(); });
+  ALANLAR.forEach(function (k) {
+    document.getElementById(k).addEventListener('input', function (e) { durum[k] = e.target.value.trim(); ciz(); });
+  });
+  document.getElementById('yapistir').addEventListener('input', function (e) {
+    var not = document.getElementById('yapistir-not'), metin = e.target.value;
+    if (!metin.trim()) { not.textContent = ''; not.className = 'msg'; return; }
+    var b = ayristir(metin);
+    if (!b.ad) { not.textContent = 'Bu metinde "Ad:" satırı bulamadım. Ajanından kart metnini yeniden iste ya da aşağıya elle yaz.'; not.className = 'msg err'; return; }
+    Object.keys(b).forEach(function (k) {
+      if (k === 'tarz') { var t = anahtar(b.tarz); if (TARZLAR[t]) durum.tarz = t; return; }
+      if (k === 'renk') { var r = anahtar(b.renk); if (hexMi(b.renk)) durum.renk = b.renk; else if (RENKLER[r]) durum.renk = r; return; }
+      durum[k] = b[k];
+    });
+    not.textContent = 'Kartın hazır. Soldan bakabilirsin.'; not.className = 'msg ok';
+    alanlariDoldur(); ciz();
+  });
+  document.getElementById('foto').addEventListener('change', function (e) {
+    var dosya = e.target.files && e.target.files[0];
+    if (!dosya) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () { foto = img; document.getElementById('foto-sil').hidden = false; ciz(); };
+      img.onerror = function () { document.getElementById('indir-not').textContent = 'Bu fotoğraf açılamadı. JPG ya da PNG dene.'; };
+      img.src = r.result;
+    };
+    r.readAsDataURL(dosya);
+  });
+  document.getElementById('foto-sil').addEventListener('click', function () {
+    foto = null; document.getElementById('foto').value = ''; this.hidden = true; ciz();
+  });
+  document.getElementById('indir').addEventListener('click', function () {
+    var not = document.getElementById('indir-not');
+    canvas.toBlob(function (blob) {
+      if (!blob) { not.textContent = 'İndirme olmadı. Kartın üstüne sağ tıklayıp "Resmi farklı kaydet" de.'; return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = dosyaAdi();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      not.textContent = dosyaAdi() + ' İndirilenler klasörüne indi. Tebrikler, ilk çıktın hazır.';
+    }, 'image/png');
+  });
+
+  if (durum.ad) document.getElementById('yapistir-kutu').hidden = true;
+  alanlariDoldur();
+  ciz();
+})();
+</script>
+</body>
+</html>
