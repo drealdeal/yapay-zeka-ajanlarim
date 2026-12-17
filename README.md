@@ -62,7 +62,7 @@ Terminal kullanmıyorsan GitHub'da **Code > Download ZIP** seçeneğiyle indirip
 
 ## Güvenlik
 
-Ajanlar internetten bir şey kurmadan önce kontrol eder ve işlemlerini çalışma klasörüyle sınırlar. E-posta veya mesaj göndermeden ya da paylaşım yapmadan önce onayını alırlar. Şifreleri ve API anahtarlarını dosyaların dışında tut. `merkez.md` ve `MEMORY.md` kişisel bilgilerini içerebilir. Kendi kopyanı özel tut ve herkese açık bir yere yükleme.
+Ajanlar tanımadıkları bir kaynaktan bir şey kurmadan önce kontrol eder (İş Güç Konsol, Claude, ChatGPT gibi bilinen araçların resmi sitelerinde bu kontrol gerekmez) ve işlemlerini çalışma klasörüyle sınırlar. E-posta veya mesaj göndermeden ya da paylaşım yapmadan önce onayını alırlar. Şifreleri ve API anahtarlarını dosyaların dışında tut. `merkez.md` ve `MEMORY.md` kişisel bilgilerini içerebilir. Kendi kopyanı özel tut ve herkese açık bir yere yükleme.
 
 ## Kaynak ve lisans
 
