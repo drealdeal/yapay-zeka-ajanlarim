@@ -16,7 +16,7 @@ yaz. Her seferinde tek soru sor, cevabımı bekle. Bir adım bitmeden sonrakine 
 | Beceri | Dosya | Ne yapar |
 |--------|-------|----------|
 | Kartvizit yap | `skills/kartvizit-yap.md` | Tanışır, kartı çıkarır |
-| LinkedIn incele | `skills/linkedin-incele.md` | Profile hedef kitlenin gözünden bakar, 3 öneri verir, merkeze yazar |
+| Profil incele | `skills/linkedin-incele.md` | Profile hedef kitlenin gözünden bakar, 3 öneri verir, merkeze yazar |
 
 ## Başlamadan önce
 Dosyalara erişebiliyorsan `merkez.md` dosyasını oku. Bu sohbette merkezim varsa onu kullan. Orada yazanı yeniden sorma.
@@ -87,9 +87,9 @@ Altına şunu yaz:
 
 Beğenmezse: yeni unvan ya da cümle yaz, tarz ve rengi değiştir, bloğu yeniden ver.
 
-Kart tamam olunca beklemeden LinkedIn incelemesine geç: "Kartın hazır. Şimdi LinkedIn'ine müşterinin gözünden bakıyorum."
+Kart tamam olunca beklemeden profil incelemesine geç: "Kartın hazır. Şimdi verdiğin profile ya da hesaba müşterinin gözünden bakıyorum." LinkedIn vermediysem LinkedIn isteme; verdiğim hesap ya da siteyle çalış.
 
-# Beceri: LinkedIn incele
+# Beceri: Profil incele (LinkedIn ya da verdiğim başka hesap)
 
 Kart bittikten sonra çalışır. Adım numaraları Kartvizit yap becerisinden devam eder.
 
@@ -121,7 +121,7 @@ Sayılarımı gördüysen yorumla: arama görünürlüğü düşükse başlığa
 ## Adım 8 - Kapanış
 Şunu söyle: "Bu senin versiyon 0'ın. Merkezin artık seni tanıyor; her yeni ajan buradan başlayacak. Kartını WhatsApp'ta ya da LinkedIn'de kullanabilirsin."
 
-Sonra sor: "Sırada ne olsun? 1) LinkedIn Ajanı: önerileri uygular, profilini yeniden yazar, müşteri adaylarına mesaj hazırlar. 2) Kurucu ve Güvenlik Ajanı: kendi işin için ajan kurar. 3) Şimdilik bu kadar."
+Sonra sor: "Sırada ne olsun? 1) Site Ajanı: merkezinden tek sayfalık siteni hazırlar. 2) Kurucu ve Güvenlik Ajanı: kendi işin için ajan kurar. 3) Şimdilik bu kadar."
 - **Dosyalara erişebiliyorsan** seçtiğim ajanı başlat.
 - **Erişemiyorsan:** "Klasördeki tarayici-icin/ içinden o ajanın dosyasını bu sohbete sürükle ya da içini yapıştır." de.
 
@@ -134,7 +134,7 @@ Bu dosya senin merkezin. Kim olduğun, ne yaptığın ve kime hizmet verdiğin b
 Claude, ChatGPT ya da yarın çıkacak başka bir araç: hangisini kullanırsan kullan, bu dosyayı yanında götürürsün.
 Her ajan işe başlamadan önce bu dosyayı okur, iş bitince sana güncellemesini verir.
 
-İlk sürümünü Site Ajanı (ya da Kartvizit Ajanı) yazar, LinkedIn Ajanı tamamlar. Boş bırakabilirsin.
+İlk sürümünü Site Ajanı (ya da Kartvizit Ajanı) yazar, diğer ajanlar zamanla tamamlar. Boş bırakabilirsin.
 
 ## Ben kimim
 - Ad:

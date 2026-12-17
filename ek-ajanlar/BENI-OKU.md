@@ -1,6 +1,6 @@
 # Ek ajanlar
 
-Bu klasörde altı hazır ajan var. Kullanmak istediğin ajanı `ajanlar/` klasörüne taşıman yeterli.
+Bu klasörde yedi hazır ajan var. Kullanmak istediğin ajanı `ajanlar/` klasörüne taşıman yeterli.
 
 | Ajan | Klasör | Ne yapar |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Bu klasörde altı hazır ajan var. Kullanmak istediğin ajanı `ajanlar/` klas�
 | Belge ve Rapor | `belge-ve-rapor-ajani` | Durum raporu, resmi yazı taslağı, sunum, toplantıdan aksiyon listesi, belge özeti |
 | Muhasebe ve Evrak | `muhasebe-ve-evrak-ajani` | Fatura ve fiş kontrolü, banka mutabakatı, ay sonu listesi, evrak ve yazışma taslağı, gelir-gider özeti |
 | Rakip ve Pazar Araştırma | `rakip-ve-pazar-arastirma-ajani` | Rakip analizi, fiyat araştırması, müşteri yorumlarından içgörü, kaynak tarama ve özet |
+| LinkedIn | `linkedin-ajani` | Profilini yeniden yazar, ilk paylaşımını, 5 kişiye mesajı ve takip tablosunu hazırlar |
 | İçerik | `icerik-ajani` | LinkedIn ve Instagram için 4 haftalık içerik planı ve paylaşım metinleri |
 | Yazılımcı | `yazilimci-ajani` | Web sitesi, landing page ve küçük yazılım işlerini planlar ve yazar, sade Türkçe anlatır |
 

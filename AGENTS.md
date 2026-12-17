@@ -21,7 +21,6 @@ dosyayı okur. Tek istisna internetten geleni kontrol ederken: o sırada merkez 
 |------|--------|----------|-----------|
 | Site Ajanı | `ajanlar/site-ajani/` | İlk mesajda ya da site istenince çalışır: tanışır, merkezin ilk sürümünü yazar, merkezden tek sayfalık site yapar, istenirse yayına almayı anlatır | 5 dakikada merkez, 10 dakikada tarayıcıda açılan site |
 | Kartvizit Ajanı | `ajanlar/kartvizit-ajani/` | Kartvizit istenince çalışır: tanışır, kart çıkarır, profile bakıp 3 öneri verir, merkezin ilk sürümünü yazar | 5 dakikada PNG kart, 10 dakikada öneriler |
-| LinkedIn Ajanı | `ajanlar/linkedin-ajani/` | Merkezi tamamlar, profili yeniden yazar, ilk paylaşımı, 5 kişiye mesajı ve takip tablosunu hazırlar | 10 dakikada 3 profil başlığı |
 | Kurucu ve Güvenlik Ajanı | `ajanlar/kurucu-ve-guvenlik/` | Yeni ajan kurar; internetten gelen ajanı, skill'i, açık kaynak projeyi kontrol eder, SkillSpector ile taratır | 15 dakikada kendi ajanın ya da 5 dakikada kontrol kararı |
 
 Bu tabloda olmayan bir ajan istenirse `ajanlar/` klasörüne de bak.

@@ -53,4 +53,4 @@ Altına şunu yaz:
 
 Beğenmezse: yeni unvan ya da cümle yaz, tarz ve rengi değiştir, bloğu yeniden ver.
 
-Kart tamam olunca beklemeden LinkedIn incelemesine geç: "Kartın hazır. Şimdi LinkedIn'ine müşterinin gözünden bakıyorum."
+Kart tamam olunca beklemeden profil incelemesine geç: "Kartın hazır. Şimdi verdiğin profile ya da hesaba müşterinin gözünden bakıyorum." LinkedIn vermediysem LinkedIn isteme; verdiğim hesap ya da siteyle çalış.

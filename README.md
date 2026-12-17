@@ -2,6 +2,14 @@
 
 Ben Doruk Yalçınsoy, yapay zeka eğitmeniyim. Bu ücretsiz şablonu, yapay zekayı günlük işlerinde kullanmak isteyen Türkçe konuşan iş insanları, serbest çalışanlar ve küçük işletmeler için hazırladım. Ajanları kullanmak ve kendi işine uyarlamak için kod bilmen gerekmiyor.
 
+## Bu akşam 3 adım
+
+1. **İndir ve aç.** ZIP'i indir, çift tıkla (Windows'ta sağ tık > "Tümünü ayıkla"). Açılan `yapay-zeka-ajanlarim-main` klasörünü kullan, ZIP'in içinden çalışma.
+2. **"Merhaba" yaz.** Klasörü Claude Code ya da Codex'te aç ve ilk mesaj olarak "Merhaba" yaz. Site Ajanı seni tanır, `merkez.md` dosyanı yazar ve tek sayfalık siteni hazırlar. Tarayıcıda ChatGPT ya da Claude kullanıyorsan `tarayici-icin/site-ajani.md` dosyasını sohbete sürükle.
+3. **Kendi ajanını kur.** "Kendi ajanımı kurmak istiyorum" yaz ve ajandan ne istediğini anlat (sosyal medya, teklif, rapor, ne istersen). Kurucu ve Güvenlik Ajanı seninle birlikte kurar.
+
+Geride kaldıysan sorun değil: bu üç adımı istediğin zaman kendi hızında tekrar yapabilirsin. Hazır ek ajanlar `ek-ajanlar/` klasöründe.
+
 ## Neden ajan?
 
 Claude, ChatGPT ve Gemini'yi birer beyin gibi düşün. Bir işi tarif ettiğinde sana yardımcı olabilirler. Ama nasıl çalıştığını ayrıntısıyla hatırlayacak bir hafızaları ve işi her seferinde aynı adımlarla yürütecek elleri eksik kalır. Bu yüzden yeni bir sohbette aynı işi baştan tarif edersin.
@@ -22,12 +30,11 @@ Bu şablonda çalışma düzenini Markdown (`.md`) denen düz yazı dosyalarıyl
 
 - `AGENTS.md` ortak kuralları ve ajan listesini içerir. `CLAUDE.md`, `GEMINI.md` ve `QWEN.md` bu dosyaya yönlendirir. Şablon Claude Code, Codex, Gemini CLI ve Qwen Code ile çalışır.
 - `merkez.md` seni anlatan dosyadır. İlk sohbette Site Ajanı bu dosyayı seninle doldurur.
-- `ajanlar/` başlangıçta kullanabileceğin dört ajanı içerir.
+- `ajanlar/` başlangıçta kullanabileceğin üç ajanı içerir.
   - **Site Ajanı** seninle tanışır, merkez dosyanı yazar ve yaklaşık 10 dakikada tek sayfalık bir site hazırlar.
   - **Kartvizit Ajanı** PNG kartvizit hazırlar ve profilin için öneriler verir.
-  - **LinkedIn Ajanı** profilini düzenlemene yardımcı olur, ilk paylaşımını ve beş kişiye gönderebileceğin mesajları hazırlar, bir takip tablosu oluşturur.
   - **Kurucu ve Güvenlik Ajanı** yeni ajanlar kurar. İnternetten gelen ajan, beceri veya projeleri kurulumdan önce inceler ve SkillSpector ile taratır.
-- `ek-ajanlar/` altı hazır ajan içerir. Sosyal Medya ve İçerik, Belge ve Rapor, Muhasebe ve Evrak, Rakip ve Pazar Araştırma, İçerik ve Yazılımcı ajanlarından istediğini `ajanlar/` klasörüne taşıyabilirsin.
+- `ek-ajanlar/` yedi hazır ajan içerir. Sosyal Medya ve İçerik, Belge ve Rapor, Muhasebe ve Evrak, Rakip ve Pazar Araştırma, İçerik, LinkedIn ve Yazılımcı ajanlarından istediğini `ajanlar/` klasörüne taşıyabilirsin.
 - `sablonlar/` yeni ajan, müşteri ve proje kalıplarını içerir. Ajanların ürettiği belgeler `ciktilar/` klasörüne gider.
 - `tarayici-icin/` ChatGPT ve Claude'un web sohbetleri gibi klasör okuyamayan araçlar için ajanların tek dosyalık sürümlerini içerir. Kullanmak istediğin dosyayı sohbete sürükle.
 

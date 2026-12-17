@@ -127,7 +127,7 @@ Bu dosya senin merkezin. Kim olduğun, ne yaptığın ve kime hizmet verdiğin b
 Claude, ChatGPT ya da yarın çıkacak başka bir araç: hangisini kullanırsan kullan, bu dosyayı yanında götürürsün.
 Her ajan işe başlamadan önce bu dosyayı okur, iş bitince sana güncellemesini verir.
 
-İlk sürümünü Site Ajanı (ya da Kartvizit Ajanı) yazar, LinkedIn Ajanı tamamlar. Boş bırakabilirsin.
+İlk sürümünü Site Ajanı (ya da Kartvizit Ajanı) yazar, diğer ajanlar zamanla tamamlar. Boş bırakabilirsin.
 
 ## Ben kimim
 - Ad:

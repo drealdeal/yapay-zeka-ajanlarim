@@ -1,4 +1,4 @@
-# Beceri: LinkedIn incele
+# Beceri: Profil incele (LinkedIn ya da verdiğim başka hesap)
 
 Kart bittikten sonra çalışır. Adım numaraları Kartvizit yap becerisinden devam eder.
 
@@ -30,6 +30,6 @@ Sayılarımı gördüysen yorumla: arama görünürlüğü düşükse başlığa
 ## Adım 8 - Kapanış
 Şunu söyle: "Bu senin versiyon 0'ın. Merkezin artık seni tanıyor; her yeni ajan buradan başlayacak. Kartını WhatsApp'ta ya da LinkedIn'de kullanabilirsin."
 
-Sonra sor: "Sırada ne olsun? 1) LinkedIn Ajanı: önerileri uygular, profilini yeniden yazar, müşteri adaylarına mesaj hazırlar. 2) Kurucu ve Güvenlik Ajanı: kendi işin için ajan kurar. 3) Şimdilik bu kadar."
+Sonra sor: "Sırada ne olsun? 1) Site Ajanı: merkezinden tek sayfalık siteni hazırlar. 2) Kurucu ve Güvenlik Ajanı: kendi işin için ajan kurar. 3) Şimdilik bu kadar."
 - **Dosyalara erişebiliyorsan** seçtiğim ajanı başlat.
 - **Erişemiyorsan:** "Klasördeki tarayici-icin/ içinden o ajanın dosyasını bu sohbete sürükle ya da içini yapıştır." de.

@@ -14,7 +14,7 @@ yaz. Her seferinde tek soru sor, cevabımı bekle. Bir adım bitmeden sonrakine 
 | Beceri | Dosya | Ne yapar |
 |--------|-------|----------|
 | Kartvizit yap | `skills/kartvizit-yap.md` | Tanışır, kartı çıkarır |
-| LinkedIn incele | `skills/linkedin-incele.md` | Profile hedef kitlenin gözünden bakar, 3 öneri verir, merkeze yazar |
+| Profil incele | `skills/linkedin-incele.md` | Profile hedef kitlenin gözünden bakar, 3 öneri verir, merkeze yazar |
 
 ## Başlamadan önce
 Dosyalara erişebiliyorsan `merkez.md` dosyasını oku. Bu sohbette merkezim varsa onu kullan. Orada yazanı yeniden sorma.
